@@ -32,6 +32,10 @@ INFO = {
 STOCK_IMG = {'concrete': 'slab', 'waterproofing': 'membrane', 'pool': 'coping', 'stucco': 'render'}
 IMG = {d: 'mpi-' + d for d in STOCK_IMG}
 PHOTO = {
+ 'mpi-parking-work': ('Concrete parking structure with unfinished floor', '50% 50%'),
+ 'mpi-parking-deck': ('Parking deck with marked spaces and pale surface', '50% 50%'),
+ 'mpi-pool-coping': ('Swimming pool edge and surrounding deck', '35% 50%'),
+ 'mpi-walkway': ('Concrete pedestrian walkway between buildings', '50% 55%'),
  'mpi-concrete': ('Exterior concrete stairs beside a building', '50% 55%'),
  'mpi-waterproofing': ('Construction area with dark lining around recessed openings', '50% 50%'),
  'mpi-pool': ('Outdoor swimming pool and surrounding terrace', '50% 50%'),
@@ -47,9 +51,9 @@ PHOTO = {
  'membrane': ('Gloved worker positioning rolled waterproofing membrane on a flat roof; illustrative material application, not an MPI project or system specification', '50% 56%'),
 }
 DETAIL = {
- 'concrete': {'flat-work':'slab','entry-drives':'slab','custom-finishes':'slab','traffic-coatings':'slab','pt-cable-repairs':'building','structural-repairs':'building','parking-structures':'building','podium-decks':'building','block-walls':'render','drainage-systems':'rebar'},
+ 'concrete': {'flat-work':'mpi-walkway','entry-drives':'slab','custom-finishes':'slab','traffic-coatings':'mpi-parking-deck','pt-cable-repairs':'building','structural-repairs':'building','parking-structures':'mpi-parking-work','podium-decks':'building','block-walls':'render','drainage-systems':'rebar'},
  'waterproofing': {'planters':'mpi-waterproofing'},
- 'pool': {'common-areas':'pool','new-installations':'mpi-pool','aesthetic-upgrades':'pool'},
+ 'pool': {'common-areas':'pool','new-installations':'mpi-pool','aesthetic-upgrades':'pool','coping-replacement':'mpi-pool-coping'},
  'stucco': {'custom-finishes':'stucco','premium-painting':'stucco','repair-services':'mpi-stucco'},
 }
 
@@ -63,7 +67,7 @@ def image(n, alt='', cls='', sizes='(max-width:800px) 100vw,60vw', pos=''):
     pos = PHOTO[n][1]
     style = f' style="object-position:{pos}"'
     safe_alt = E(PHOTO[n][0] + ('' if n.startswith('mpi-') else ' — illustrative stock, not MPI work or staff'))
-    iw, ih = {'mpi-concrete': (480, 640), 'mpi-waterproofing': (640, 480), 'mpi-pool': (640, 360), 'mpi-stucco': (640, 480), 'concrete': (1600, 1067), 'slab': (1600, 1067), 'coping': (1600, 2400), 'membrane': (1600, 2844), 'rebar': (1600, 2133), 'render': (1600, 2400), 'pool': (1600, 1068), 'building': (1067, 1600), 'stucco': (1600, 1067)}[n]
+    iw, ih = {'mpi-parking-work': (1600, 1200), 'mpi-parking-deck': (1600, 1154), 'mpi-pool-coping': (1600, 1200), 'mpi-walkway': (1600, 1200), 'mpi-concrete': (480, 640), 'mpi-waterproofing': (640, 480), 'mpi-pool': (640, 360), 'mpi-stucco': (640, 480), 'concrete': (1600, 1067), 'slab': (1600, 1067), 'coping': (1600, 2400), 'membrane': (1600, 2844), 'rebar': (1600, 2133), 'render': (1600, 2400), 'pool': (1600, 1068), 'building': (1067, 1600), 'stucco': (1600, 1067)}[n]
     loading = 'eager' if cls in ('hero-photo', 'division-photo', 'detail-photo') else 'lazy'
     priority = ' fetchpriority="high"' if loading == 'eager' else ''
     sw = iw if n.startswith('mpi-') else (533 if n == 'building' else 800)
@@ -208,14 +212,14 @@ def editorial():
 
 
 def materials():
-    caps = [('slab', 'Method / Concrete finishing'), ('render', 'Material / Wall render'),
-            ('membrane', 'Material / Waterproofing membrane'), ('coping', 'Detail / Pool coping')]
+    caps = [('mpi-walkway', 'Detail / Concrete walkway'), ('render', 'Material / Wall render · illustrative stock'),
+            ('membrane', 'Material / Waterproofing membrane · illustrative stock'), ('mpi-pool-coping', 'Detail / Pool coping')]
     figs = ''.join(f'<figure class="material">{image(n, "", "material-img", "(max-width:800px) 78vw,32vw")}'
                    f'<figcaption>{c}</figcaption></figure>' for n, c in caps)
     return f'''<section class="materials">
   <div class="mat-head">
     <h2>The details<br>make the difference.</h2>
-    <div><p>Materials, methods and the small decisions that survive weather, time and use. Detail crops of illustrative stock photography.</p>
+    <div><p>Materials, methods and the small decisions that survive weather, time and use. Client-supplied and illustrative stock photography, as labeled.</p>
     <div class="mat-ctrl"><button type="button" data-gal="-1" aria-label="Previous images"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg></button>
     <button type="button" data-gal="1" aria-label="Next images"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div></div>
   </div>

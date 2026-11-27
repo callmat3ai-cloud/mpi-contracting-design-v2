@@ -158,11 +158,11 @@ p{max-width:66ch}
 .material:hover .material-img{filter:saturate(1) contrast(1.06)}
 .material{position:relative;overflow:hidden}
 .material:before{content:'';position:absolute;left:0;right:0;top:0;bottom:34px;pointer-events:none;z-index:1;background:linear-gradient(145deg,rgba(180,73,31,.14),rgba(27,26,24,.22) 70%);mix-blend-mode:multiply}
-.material:nth-child(1) .material-img{object-position:48% 62%;transform:scale(1.5)}
+.material:nth-child(1) .material-img{object-position:50% 55%;transform:none}
 .material:nth-child(2) .material-img{object-position:62% 38%;transform:scale(1.65)}
 .material:nth-child(3) .material-img{object-position:34% 46%;transform:scale(1.42)}
-.material:nth-child(4) .material-img{object-position:70% 64%;transform:scale(1.55)}
-.material figcaption{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px;padding-top:12px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#5a5248}
+.material:nth-child(4) .material-img{object-position:35% 50%;transform:none}
+.material figcaption{position:relative;z-index:2;display:block;padding:12px 8px;min-height:48px;font-size:12px;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;color:#302a24;background:var(--ivory);overflow-wrap:anywhere}
 
 /* ---------- technical band ---------- */
 .technical-band{position:relative;background:var(--ink);color:var(--ivory);padding:clamp(60px,8vw,110px) var(--g);display:grid;grid-template-columns:.85fr 1.15fr .8fr;gap:clamp(24px,4vw,64px);align-items:start;overflow:hidden}
