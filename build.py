@@ -29,8 +29,13 @@ INFO = {
 }
 
 
-IMG = {'concrete': 'slab', 'waterproofing': 'membrane', 'pool': 'coping', 'stucco': 'render'}
+STOCK_IMG = {'concrete': 'slab', 'waterproofing': 'membrane', 'pool': 'coping', 'stucco': 'render'}
+IMG = {d: 'mpi-' + d for d in STOCK_IMG}
 PHOTO = {
+ 'mpi-concrete': ('Exterior concrete stairs beside a building', '50% 55%'),
+ 'mpi-waterproofing': ('Construction area with dark lining around recessed openings', '50% 50%'),
+ 'mpi-pool': ('Outdoor swimming pool and surrounding terrace', '50% 50%'),
+ 'mpi-stucco': ('Exterior wall with exposed masonry at its base during repair', '50% 50%'),
  'building': ('Exposed concrete building frame under construction', '50% 50%'),
  'concrete': ('Construction worker placing material during floor work', '50% 55%'),
  'slab': ('Worker power-trowelling a freshly placed concrete slab', '52% 65%'),
@@ -43,8 +48,9 @@ PHOTO = {
 }
 DETAIL = {
  'concrete': {'flat-work':'slab','entry-drives':'slab','custom-finishes':'slab','traffic-coatings':'slab','pt-cable-repairs':'building','structural-repairs':'building','parking-structures':'building','podium-decks':'building','block-walls':'render','drainage-systems':'rebar'},
- 'pool': {'common-areas':'pool','new-installations':'pool','aesthetic-upgrades':'pool'},
- 'stucco': {'custom-finishes':'stucco','premium-painting':'stucco'},
+ 'waterproofing': {'planters':'mpi-waterproofing'},
+ 'pool': {'common-areas':'pool','new-installations':'mpi-pool','aesthetic-upgrades':'pool'},
+ 'stucco': {'custom-finishes':'stucco','premium-painting':'stucco','repair-services':'mpi-stucco'},
 }
 
 
@@ -56,13 +62,14 @@ def link(p, t, c=''):
 def image(n, alt='', cls='', sizes='(max-width:800px) 100vw,60vw', pos=''):
     pos = PHOTO[n][1]
     style = f' style="object-position:{pos}"'
-    safe_alt = E(PHOTO[n][0] + ' — illustrative stock, not MPI work or staff')
-    iw, ih = {'concrete': (1600, 1067), 'slab': (1600, 1067), 'coping': (1600, 2400), 'membrane': (1600, 2844), 'rebar': (1600, 2133), 'render': (1600, 2400), 'pool': (1600, 1068), 'building': (1067, 1600), 'stucco': (1600, 1067)}[n]
+    safe_alt = E(PHOTO[n][0] + ('' if n.startswith('mpi-') else ' — illustrative stock, not MPI work or staff'))
+    iw, ih = {'mpi-concrete': (480, 640), 'mpi-waterproofing': (640, 480), 'mpi-pool': (640, 360), 'mpi-stucco': (640, 480), 'concrete': (1600, 1067), 'slab': (1600, 1067), 'coping': (1600, 2400), 'membrane': (1600, 2844), 'rebar': (1600, 2133), 'render': (1600, 2400), 'pool': (1600, 1068), 'building': (1067, 1600), 'stucco': (1600, 1067)}[n]
     loading = 'eager' if cls in ('hero-photo', 'division-photo', 'detail-photo') else 'lazy'
     priority = ' fetchpriority="high"' if loading == 'eager' else ''
-    sw = 533 if n == 'building' else 800
+    sw = iw if n.startswith('mpi-') else (533 if n == 'building' else 800)
+    srcset = f'{B}assets/{n}-1600.webp {iw}w' if n.startswith('mpi-') else f'{B}assets/{n}-800.webp {sw}w,{B}assets/{n}-1600.webp {iw}w'
     return (f'<img class="{cls}" src="{B}assets/{n}-1600.webp" '
-            f'srcset="{B}assets/{n}-800.webp {sw}w,{B}assets/{n}-1600.webp {iw}w" sizes="{sizes}" '
+            f'srcset="{srcset}" sizes="{sizes}" '
             f'width="{iw}" height="{ih}"{style} alt="{safe_alt}" '
             f'loading="{loading}"{priority} decoding="async">')
 
@@ -70,7 +77,7 @@ def image(n, alt='', cls='', sizes='(max-width:800px) 100vw,60vw', pos=''):
 def header(active=''):
     nav = ''.join(link(x, t, 'is-active' if x == active else '') for x, t in NAV)
     return ('<div class="note-bar"><span>MPI design review</span>'
-            '<span>Illustrative stock imagery · Form demo only</span></div>'
+            '<span>Client-supplied and stock imagery · Form demo only</span></div>'
             '<a class="skip" href="#main">Skip to content</a>'
             '<header id="top" class="site-head">'
             + link('', '<b>MPI</b><i></i><small>Contracting Services</small>', 'wordmark')
@@ -304,13 +311,15 @@ for d, v in INFO.items():
 
     for j, s in enumerate(G[d]):
         rel = G[d][(j + 1) % len(G[d])]
+        detail_image = DETAIL.get(d, {}).get(s['slug'], STOCK_IMG[d])
+        detail_credit = 'Client-supplied photo · Illustrates division context' if detail_image.startswith('mpi-') else 'Illustrative stock imagery, not MPI project photography'
         body = f'''<div class="detail-mast">
-  {image(DETAIL.get(d, {}).get(s['slug'], IMG[d]), '', 'detail-photo', '100vw')}
+  {image(detail_image, '', 'detail-photo', '100vw')}
   <div class="detail-mast-inner">
     <div class="crumbs">{link('services', 'Services')}<span>/</span>{link('services/' + d, d.title())}</div>
     <h1>{E(s['title'])}</h1>
     <div class="detail-mast-actions">{link('contact', 'Discuss this scope ' + ARROW, 'btn')}
-    <p class="detail-caption">{d.title()} division · Illustrative stock imagery, not MPI project photography</p></div>
+    <p class="detail-caption">{d.title()} division · {detail_credit}</p></div>
   </div>
 </div>
 <div class="detail-body">
@@ -361,7 +370,7 @@ page('about', 'About MPI',
 page('our-work', 'Our Work',
      masthead('The work,<br><em>in focus.</em>',
               'Materials, methods and possibilities across our four divisions.')
-     + f'''<p class="disclosure wrap">Capability imagery only — not MPI completed projects. Approved project photography and case studies are pending, so no projects are presented here.</p>
+     + f'''<p class="disclosure wrap">Client-supplied photographs illustrate the divisions; individual project details and permissions remain subject to review.</p>
 <section class="gallery">{''.join(f'<figure class="gal-item reveal"><div class="gal-media">{image(IMG[d], INFO[d][2], "", "(max-width:800px) 100vw,60vw")}</div><figcaption><h2>{d.title()}</h2><p>{INFO[d][1]}</p>{link("services/" + d, "Explore capabilities " + ARROW, "text-link")}</figcaption></figure>' for d in G)}</section>'''
      + cta_band_light(), active='our-work', ptype='work')
 
@@ -412,13 +421,13 @@ page('photo-credits', 'Imagery & Preview Notes',
      masthead('About this<br><em>preview.</em>',
               'An isolated design review, not a production website.')
      + f'''<section class="reading-page">
-  <h2>Illustrative photography</h2>
-  <p>All photographs are licensed stock images, not MPI projects, staff or clients. No endorsement is implied.</p>
+  <h2>Photography</h2>
+  <p>Division images were supplied for this preview. Project details and permission for public use require confirmation. Other imagery is illustrative licensed stock, not MPI projects, staff or clients. No endorsement is implied.</p>
   <ul class="credits">{''.join(f'<li><a href="{c["source"]}">{E(c["name"])} — Pexels</a> ({", ".join(c["files"])})</li>' for c in credits)}</ul>
   <p><a href="https://www.pexels.com/license/">Pexels license and use terms</a></p>
-  <p>Images are resized, compressed and responsively cropped. Waterproofing imagery shows a stock flat-roof membrane application to illustrate the material only; it does not depict MPI work, an MPI installation method, or the specific assembly described on a service page. Service images provide division context, not documentation of the individual scope.</p>
+  <p>Images are resized, compressed and responsively cropped. The stock waterproofing detail imagery shows a flat-roof membrane application to illustrate the material only; it does not depict MPI work, an MPI installation method, or the specific assembly described on a service page. Service images provide division context, not documentation of the individual scope.</p>
   <h2>Assets and functionality</h2>
-  <p>The text wordmark is a temporary stand-in for approved logo artwork. Approved project images and client testimonials are pending. Display and text faces are self-hosted: Bodoni Moda and Archivo, both under the SIL Open Font License.</p>
+  <p>The text wordmark is a temporary stand-in for approved logo artwork. Client testimonials are pending. Display and text faces are self-hosted: Bodoni Moda and Archivo, both under the SIL Open Font License.</p>
   <p>The form demonstrates local validation only. No information is submitted, saved or transmitted. No analytics or tracking are installed, and no third-party requests are made at runtime. All pages are noindex.</p>
   <h2>Motion</h2>
   <p>Scroll reveals, image parallax and the hero field are progressive enhancements. They are disabled entirely under <em>prefers-reduced-motion</em>, and every page reads completely with JavaScript switched off.</p>
