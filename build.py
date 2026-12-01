@@ -90,7 +90,8 @@ def header(active=''):
             '<span>Client-supplied and stock imagery · Form demo only</span></div>'
             '<a class="skip" href="#main">Skip to content</a>'
             '<header id="top" class="site-head">'
-            + link('', '<b>MPI</b><i></i><small>Contracting Services</small>', 'wordmark')
+            + link('', f'<img class="brand-logo" src="{B}assets/logo/mpi-logo-on-dark.png"'
+                       ' width="1152" height="287" alt="MPI Contracting Services">', 'wordmark')
             + '<button class="menu" aria-controls="site-nav" aria-expanded="false">'
               '<span class="menu-label">Menu</span>'
               '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button>'
@@ -107,7 +108,7 @@ def header(active=''):
 def footer():
     return f'''<footer class="site-foot">
 <div class="foot-lead">
-  {link('', '<b>MPI</b><small>Contracting Services</small>', 'wordmark')}
+  {link('', f'<img class="brand-logo brand-logo-foot" src="{B}assets/logo/mpi-logo-on-dark.png" width="1152" height="287" alt="MPI Contracting Services">', 'wordmark')}
   <p>Trusted Partners. Built to Last.</p>
 </div>
 <div class="foot-cols">
@@ -130,6 +131,10 @@ def page(path, title, body, active='', ptype=''):
 <title>{E(title)} | MPI Contracting Services</title>
 <link rel="preload" href="{B}assets/bodoni-moda.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="{B}assets/archivo.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="icon" href="{B}favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{B}assets/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="{B}assets/logo/apple-touch-icon.png">
+<link rel="manifest" href="{B}site.webmanifest">
 <link rel="stylesheet" href="{B}assets/site.css">
 <script defer src="{B}assets/vendor/gsap.min.js"></script>
 <script defer src="{B}assets/vendor/ScrollTrigger.min.js"></script>
@@ -437,7 +442,7 @@ page('photo-credits', 'Imagery & Preview Notes',
   <p><a href="https://www.pexels.com/license/">Pexels license and use terms</a></p>
   <p>Images are resized, compressed and responsively cropped. The stock waterproofing detail imagery shows a flat-roof membrane application to illustrate the material only; it does not depict MPI work, an MPI installation method, or the specific assembly described on a service page. Service images provide division context, not documentation of the individual scope.</p>
   <h2>Assets and functionality</h2>
-  <p>The text wordmark is a temporary stand-in for approved logo artwork. Client testimonials are pending. Display and text faces are self-hosted: Bodoni Moda and Archivo, both under the SIL Open Font License.</p>
+  <p>The logo artwork is supplied by the client and applied in a reversed (light) treatment for the dark header and footer. Client testimonials are pending. Display and text faces are self-hosted: Bodoni Moda and Archivo, both under the SIL Open Font License.</p>
   <p>The form demonstrates local validation only. No information is submitted, saved or transmitted. No analytics or tracking are installed, and no third-party requests are made at runtime. All pages are noindex.</p>
   <h2>Motion</h2>
   <p>Scroll reveals, image parallax and the hero field are progressive enhancements. They are disabled entirely under <em>prefers-reduced-motion</em>, and every page reads completely with JavaScript switched off.</p>
@@ -446,6 +451,21 @@ page('photo-credits', 'Imagery & Preview Notes',
 </section>''', ptype='notes')
 
 (O / 'robots.txt').write_text('User-agent: *\nDisallow: /\n')
+(O / 'site.webmanifest').write_text(json.dumps({
+    'name': 'MPI Contracting Services',
+    'short_name': 'MPI',
+    'description': 'Specialty contracting for Southern California general contractors and developers.',
+    'start_url': B,
+    'scope': B,
+    'display': 'standalone',
+    'background_color': '#f2ece1',
+    'theme_color': '#1b1a18',
+    'icons': [
+        {'src': B + 'assets/logo/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
+        {'src': B + 'assets/logo/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
+        {'src': B + 'assets/logo/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
+    ],
+}, indent=2))
 (O / '.nojekyll').touch()
 (R / 'routes.json').write_text(json.dumps(routes, indent=2))
 print(len(routes), 'pages;', sum(map(len, G.values())), 'services')

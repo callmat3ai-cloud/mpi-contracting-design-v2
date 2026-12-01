@@ -1,0 +1,28 @@
+{
+  "name": "MPI Contracting Services",
+  "short_name": "MPI",
+  "description": "Specialty contracting for Southern California general contractors and developers.",
+  "start_url": "/mpi-contracting-design-v2/",
+  "scope": "/mpi-contracting-design-v2/",
+  "display": "standalone",
+  "background_color": "#f2ece1",
+  "theme_color": "#1b1a18",
+  "icons": [
+    {
+      "src": "/mpi-contracting-design-v2/assets/logo/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/mpi-contracting-design-v2/assets/logo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/mpi-contracting-design-v2/assets/logo/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

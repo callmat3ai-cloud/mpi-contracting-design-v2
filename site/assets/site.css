@@ -486,3 +486,13 @@ html.motion .story-panel.reveal{transform:translateY(34px)}
 @media(min-width:801px){.t-home .site-head{top:32px}.t-home .site-head.stuck{top:0}}
 @media(max-width:800px){.wordmark small{font-size:11px;letter-spacing:.04em}}
 @media print{.site-head,.note-bar,.cta,.cta-band{display:none}}
+
+/* ---------- client logo ---------- */
+.wordmark{display:inline-flex;align-items:center;flex:0 0 auto;text-decoration:none;line-height:0}
+.brand-logo{display:block;width:clamp(126px,12vw,156px);height:auto}
+.site-head .wordmark{padding:0}
+.foot-lead .brand-logo-foot{width:clamp(200px,27vw,340px)}
+@media (max-width:760px){
+  .brand-logo{width:118px}
+  .foot-lead .brand-logo-foot{width:min(70vw,250px)}
+}
