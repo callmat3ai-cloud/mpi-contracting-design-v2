@@ -1,9 +1,15 @@
 from pathlib import Path
-import json, html
+import json, html, os
 
 R = Path(__file__).parent
 O = R / 'site'
-B = '/mpi-contracting-design-v2/'
+# GitHub Pages serves the preview from a subpath; a root-domain host (Vercel)
+# serves it from /. Override with BASE_PATH=/ when building for the root.
+B = os.environ.get('BASE_PATH', '/mpi-contracting-design-v2/')
+if not B.startswith('/'):
+    B = '/' + B
+if not B.endswith('/'):
+    B += '/'
 G = json.loads((R / 'source-manifest.json').read_text())
 E = html.escape
 routes = []
