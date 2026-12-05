@@ -86,9 +86,7 @@ def image(n, alt='', cls='', sizes='(max-width:800px) 100vw,60vw', pos=''):
 
 def header(active=''):
     nav = ''.join(link(x, t, 'is-active' if x == active else '') for x, t in NAV)
-    return ('<div class="note-bar"><span>MPI design review</span>'
-            '<span>Client-supplied and stock imagery · Form demo only</span></div>'
-            '<a class="skip" href="#main">Skip to content</a>'
+    return ('<a class="skip" href="#main">Skip to content</a>'
             '<header id="top" class="site-head">'
             + link('', f'<img class="brand-logo" src="{B}assets/logo/mpi-logo-on-dark.png"'
                        ' width="1152" height="287" alt="MPI Contracting Services">', 'wordmark')
@@ -151,7 +149,6 @@ def hero():
     return f'''<section class="hero">
   <div class="hero-media" data-parallax="12">
     {image('building', 'Illustrative architectural structure under construction, not an MPI project', 'hero-photo', '100vw')}
-    <span class="media-credit">Illustrative stock photography · not an MPI project</span>
   </div>
   <div class="hero-panel">
     <canvas class="field" aria-hidden="true" data-field></canvas>

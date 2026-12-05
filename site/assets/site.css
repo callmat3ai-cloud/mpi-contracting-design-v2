@@ -496,3 +496,6 @@ html.motion .story-panel.reveal{transform:translateY(34px)}
   .brand-logo{width:118px}
   .foot-lead .brand-logo-foot{width:min(70vw,250px)}
 }
+
+/* Home header sits at the top after removing the preview banner. */
+.t-home .site-head{top:0}
